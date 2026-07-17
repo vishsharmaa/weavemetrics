@@ -1,0 +1,98 @@
+:root {
+  color-scheme: light;
+  --bg: #f4f7f5;
+  --surface: #ffffff;
+  --ink: #14211a;
+  --muted: #5c6b62;
+  --line: #dbe5df;
+  --brand: #1f7a54;
+  --brand-soft: #e3f2ea;
+  --ok: #1f7a54;
+  --warn: #b7791f;
+  --bad: #c0392b;
+  --focus: #0b6bcb;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); line-height: 1.55; }
+
+/* Visible focus ring for keyboard users — accessibility baseline. */
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 6px; }
+
+.skip-link {
+  position: absolute; left: -999px; top: 0; background: var(--brand); color: #fff;
+  padding: 0.5rem 1rem; border-radius: 0 0 8px 0; z-index: 10;
+}
+.skip-link:focus { left: 0; }
+
+.app-header {
+  background: var(--surface); border-bottom: 1px solid var(--line);
+  padding: 1rem 1.5rem; display: flex; align-items: center; gap: 0.75rem;
+}
+.app-header h1 { font-size: 1.2rem; margin: 0; }
+.app-header .leaf { color: var(--brand); font-size: 1.4rem; }
+.app-header .tagline { color: var(--muted); font-size: 0.85rem; margin-left: auto; }
+
+main { max-width: 1040px; margin: 1.5rem auto; padding: 0 1.25rem; }
+
+.stat-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 1rem; margin-bottom: 1.5rem;
+}
+.stat-card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 1.1rem 1.2rem;
+}
+.stat-card .label { color: var(--muted); font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.03em; }
+.stat-card .value { font-size: 1.7rem; font-weight: 800; margin-top: 0.2rem; }
+.stat-card .hint { color: var(--muted); font-size: 0.85rem; }
+
+.toolbar {
+  display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: flex-end; margin-bottom: 1rem;
+}
+.field { display: flex; flex-direction: column; gap: 0.25rem; }
+.field label { font-size: 0.8rem; font-weight: 600; color: var(--muted); }
+.field input, .field select {
+  padding: 0.5rem 0.7rem; border: 1px solid var(--line); border-radius: 8px;
+  font-size: 0.95rem; background: var(--surface); color: var(--ink); min-width: 12rem;
+}
+
+.badge {
+  display: inline-flex; align-items: center; gap: 0.35rem;
+  padding: 0.15rem 0.6rem; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+}
+.badge::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.badge.on_track { background: var(--brand-soft); color: var(--ok); }
+.badge.at_risk { background: #fbf1dd; color: var(--warn); }
+.badge.off_track { background: #fbe4e0; color: var(--bad); }
+
+table { width: 100%; border-collapse: collapse; background: var(--surface);
+  border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+caption { text-align: left; padding: 0.9rem 1rem 0; font-weight: 700; }
+th, td { padding: 0.7rem 1rem; text-align: left; border-bottom: 1px solid var(--line); font-size: 0.92rem; }
+th { color: var(--muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.03em; }
+tbody tr:last-child td { border-bottom: 0; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+.trend-down { color: var(--ok); font-weight: 700; }
+.trend-up { color: var(--bad); font-weight: 700; }
+
+.state {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+  padding: 2.5rem 1.5rem; text-align: center; color: var(--muted);
+}
+.btn {
+  background: var(--brand); color: #fff; border: 0; border-radius: 8px;
+  padding: 0.55rem 1.1rem; font-size: 0.95rem; cursor: pointer;
+}
+.btn:hover { filter: brightness(1.07); }
+
+.bar { height: 8px; background: var(--line); border-radius: 999px; overflow: hidden; min-width: 80px; }
+.bar > span { display: block; height: 100%; background: var(--brand); }
+
+@media (max-width: 640px) {
+  .app-header .tagline { display: none; }
+  .field input, .field select { min-width: 0; width: 100%; }
+  .field { flex: 1 1 100%; }
+  table { display: block; overflow-x: auto; }
+}
